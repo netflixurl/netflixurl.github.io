@@ -1310,28 +1310,174 @@
       const compareServerNames = (left, right) =>
         getServerDisplayName(left).localeCompare(getServerDisplayName(right), undefined, { sensitivity: "base", numeric: true });
       const videoServers = [
-        { id: "autoembed.pro", hasAds: true },
-        { id: "cinesrc.st", hasAds: false },
-        { id: "embed.filmu.in", hasAds: true },
-        { id: "embed.vidsrc.pk", hasAds: true },
-        { id: "embed.wplay.me", hasAds: true },
-        { id: "fmovies4u.com", hasAds: true },
-        { id: "multiembed.mov", hasAds: true },
-        { id: "peachify.top", hasAds: true },
-        { id: "player.videasy.net", hasAds: true },
-        { id: "primesrc.me", hasAds: true },
-        { id: "rivestream.ru", hasAds: true },
-        { id: "vidcore.net", hasAds: true },
-        { id: "vidfast.pro", hasAds: true },
-        { id: "vidlink.pro", hasAds: true },
-        { id: "vidnest.fun", hasAds: true },
-        { id: "vidrock.net", hasAds: true },
-        { id: "vidphantom.com", hasAds: true },
-        { id: "vidsrc-embed.ru", hasAds: true },
-        { id: "vidsync.live", hasAds: true },
-        { id: "www.vidking.net", hasAds: true },
-        { id: "www.viduki.net", hasAds: true },
-        { id: "vixsrc.to", hasAds: true },
+        {
+          id: "autoembed.pro",
+          hasAds: true,
+          movieUrl: "https://autoembed.pro/embed/movie/{id}",
+          tvUrl: "https://autoembed.pro/embed/tv/{id}",
+          tvEpisodeUrl: "https://autoembed.pro/embed/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "bingeapi.st",
+          hasAds: true,
+          movieUrl: "https://bingeapi.st/embed/movie/{id}",
+          tvUrl: "https://bingeapi.st/embed/tv/{id}",
+          tvEpisodeUrl: "https://bingeapi.st/embed/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "cinesrc.st",
+          hasAds: false,
+          movieUrl: "https://cinesrc.st/embed/movie/{id}",
+          tvUrl: "https://cinesrc.st/embed/tv/{id}",
+          tvEpisodeUrl: "https://cinesrc.st/embed/tv/{id}?s={season}&e={episode}",
+        },
+        {
+          id: "embed.filmu.in",
+          hasAds: true,
+          movieUrl: "https://embed.filmu.in/movie/{id}",
+          tvUrl: "https://embed.filmu.in/tv/{id}",
+          tvEpisodeUrl: "https://embed.filmu.in/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "fmovies4u.com",
+          hasAds: true,
+          movieUrl: "https://fmovies4u.com/embed/movie/{id}",
+          tvUrl: "https://fmovies4u.com/embed/tv/{id}",
+          tvEpisodeUrl: "https://fmovies4u.com/embed/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "multiembed.mov",
+          hasAds: true,
+          movieUrl: "https://multiembed.mov/?video_id={id}&tmdb=1",
+          tvUrl: "https://multiembed.mov/?video_id={id}&tmdb=1",
+          tvEpisodeUrl: "https://multiembed.mov/?video_id={id}&tmdb=1&s={season}&e={episode}",
+        },
+        {
+          id: "peachify.top",
+          hasAds: true,
+          movieUrl: "https://peachify.top/embed/movie/{id}",
+          tvUrl: "https://peachify.top/embed/tv/{id}",
+          tvEpisodeUrl: "https://peachify.top/embed/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "primesrc.me",
+          hasAds: true,
+          movieUrl: "https://primesrc.me/embed/movie?tmdb={id}",
+          tvUrl: "https://primesrc.me/embed/tv?tmdb={id}",
+          tvEpisodeUrl: "https://primesrc.me/embed/tv?tmdb={id}&season={season}&episode={episode}",
+        },
+        {
+          id: "rivestream.ru",
+          hasAds: true,
+          movieUrl: "https://rivestream.ru/embed?type=movie&id={id}",
+          tvUrl: "https://rivestream.ru/embed?type=tv&id={id}",
+          tvEpisodeUrl: "https://rivestream.ru/embed?type=tv&id={id}&season={season}&episode={episode}",
+        },
+        {
+          id: "vidcore.net",
+          hasAds: true,
+          movieUrl: "https://vidcore.net/movie/{id}",
+          tvUrl: "https://vidcore.net/tv/{id}",
+          tvEpisodeUrl: "https://vidcore.net/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "player.videasy.net",
+          hasAds: true,
+          movieUrl: "https://player.videasy.net/movie/{id}",
+          tvUrl: "https://player.videasy.net/tv/{id}",
+          tvEpisodeUrl: "https://player.videasy.net/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidfast.pro",
+          hasAds: true,
+          movieUrl: "https://vidfast.pro/movie/{id}",
+          tvUrl: "https://vidfast.pro/tv/{id}",
+          tvEpisodeUrl: "https://vidfast.pro/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "www.vidking.net",
+          hasAds: true,
+          movieUrl: "https://www.vidking.net/embed/movie/{id}",
+          tvUrl: "https://www.vidking.net/embed/tv/{id}",
+          tvEpisodeUrl: "https://www.vidking.net/embed/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidlink.pro",
+          hasAds: true,
+          movieUrl: "https://vidlink.pro/movie/{id}",
+          tvUrl: "https://vidlink.pro/tv/{id}",
+          tvEpisodeUrl: "https://vidlink.pro/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidnest.fun",
+          hasAds: true,
+          movieUrl: "https://vidnest.fun/movie/{id}",
+          tvUrl: "https://vidnest.fun/tv/{id}",
+          tvEpisodeUrl: "https://vidnest.fun/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidnext.pro",
+          hasAds: true,
+          movieUrl: "https://vidnext.pro/movie/{id}",
+          tvUrl: "https://vidnext.pro/tv/{id}",
+          tvEpisodeUrl: "https://vidnext.pro/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidphantom.com",
+          hasAds: true,
+          movieUrl: "https://vidphantom.com/movie/{id}",
+          tvUrl: "https://vidphantom.com/tv/{id}",
+          tvEpisodeUrl: "https://vidphantom.com/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidrock.net",
+          hasAds: true,
+          movieUrl: "https://vidrock.net/movie/{id}",
+          tvUrl: "https://vidrock.net/tv/{id}",
+          tvEpisodeUrl: "https://vidrock.net/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidsrc-embed.ru",
+          hasAds: true,
+          movieUrl: "https://vidsrc-embed.ru/embed/movie/{id}",
+          tvUrl: "https://vidsrc-embed.ru/embed/tv/{id}",
+          tvEpisodeUrl: "https://vidsrc-embed.ru/embed/tv/{id}/{season}-{episode}",
+        },
+        {
+          id: "embed.vidsrc.pk",
+          hasAds: true,
+          movieUrl: "https://embed.vidsrc.pk/movie/{id}",
+          tvUrl: "https://embed.vidsrc.pk/tv/{id}",
+          tvEpisodeUrl: "https://embed.vidsrc.pk/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vidsync.live",
+          hasAds: true,
+          movieUrl: "https://vidsync.live/embed/movie/{id}",
+          tvUrl: "https://vidsync.live/embed/tv/{id}",
+          tvEpisodeUrl: "https://vidsync.live/embed/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "www.viduki.net",
+          hasAds: true,
+          movieUrl: "https://www.viduki.net/1/movie/{id}",
+          tvUrl: "https://www.viduki.net/1/tv/{id}",
+          tvEpisodeUrl: "https://www.viduki.net/1/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vixsrc.to",
+          hasAds: true,
+          movieUrl: "https://vixsrc.to/movie/{id}",
+          tvUrl: "https://vixsrc.to/tv/{id}",
+          tvEpisodeUrl: "https://vixsrc.to/tv/{id}/{season}/{episode}/",
+        },
+        {
+          id: "embed.wplay.me",
+          hasAds: true,
+          movieUrl: "https://embed.wplay.me/embed/movie/{id}",
+          tvUrl: "https://embed.wplay.me/embed/tv/{id}",
+          tvEpisodeUrl: "https://embed.wplay.me/embed/tv/{id}/{season}/{episode}",
+        },
       ].sort(compareServerNames);
       let preferredServer =
         localStorage.getItem("preferredServer") || videoServers[0].id;
@@ -1903,96 +2049,18 @@
           const server = serverSelect.value;
           const id = mediaDetails.id;
           const isTV = !!mediaDetails.name;
-          const buildFallbackUrl = (mediaType, mediaId, selectedSeason, selectedEpisode) => {
-            const configuredServer = allServers.find((item) => item.id === server);
-            if (!configuredServer) return "about:blank";
+          const configuredServer = allServers.find((item) => item.id === server);
+          if (!configuredServer) return "about:blank";
 
-            const url = new URL(`/embed/${mediaType}/${encodeURIComponent(mediaId)}`, `https://${configuredServer.id}`);
-            if (selectedSeason !== null && selectedEpisode !== null) {
-              url.pathname += `/${encodeURIComponent(selectedSeason)}/${encodeURIComponent(selectedEpisode)}`;
-            }
-            return url.href;
-          };
-          if (isTV) {
-            if (season !== null && episode !== null) {
-              switch (server) {
-                case "autoembed.pro": return `https://autoembed.pro/embed/tv/${id}/${season}/${episode}`;
-                case "cinesrc.st": return `https://cinesrc.st/embed/tv/${id}?s=${season}&e=${episode}`;
-                case "embed.filmu.in": return `https://embed.filmu.in/tv/${id}/${season}/${episode}`;
-                case "embed.vidsrc.pk": return `https://embed.vidsrc.pk/tv/${id}/${season}/${episode}`;
-                case "embed.wplay.me": return `https://embed.wplay.me/embed/tv/${id}/${season}/${episode}`;
-                case "fmovies4u.com": return `https://fmovies4u.com/embed/tv/${id}/${season}/${episode}`;
-                case "multiembed.mov": return `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}`;
-                case "peachify.top": return `https://peachify.top/embed/tv/${id}/${season}/${episode}`;
-                case "player.videasy.net": return `https://player.videasy.net/tv/${id}/${season}/${episode}`;
-                case "primesrc.me": return `https://primesrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}`;
-                case "rivestream.ru": return `https://rivestream.ru/embed?type=tv&id=${id}&season=${season}&episode=${episode}`;
-                case "vidcore.net": return `https://vidcore.net/tv/${id}/${season}/${episode}`;
-                case "vidfast.pro": return `https://vidfast.pro/tv/${id}/${season}/${episode}`;
-                case "www.vidking.net": return `https://www.vidking.net/embed/tv/${id}/${season}/${episode}`;
-                case "vidlink.pro": return `https://vidlink.pro/tv/${id}/${season}/${episode}`;
-                case "vidnest.fun": return `https://vidnest.fun/tv/${id}/${season}/${episode}`;
-                case "vidrock.net": return `https://vidrock.net/tv/${id}/${season}/${episode}`;
-                case "vidphantom.com": return `https://vidphantom.com/tv/${id}/${season}/${episode}`;
-                case "vidsrc-embed.ru": return `https://vidsrc-embed.ru/embed/tv/${id}/${season}-${episode}`;
-                case "vidsync.live": return `https://vidsync.live/embed/tv/${id}/${season}/${episode}`;
-                case "www.viduki.net": return `https://www.viduki.net/1/tv/${id}/${season}/${episode}`;
-                case "vixsrc.to": return `https://vixsrc.to/tv/${id}/${season}/${episode}/`;
-                default: return buildFallbackUrl("tv", id, season, episode);
-              }
-            } else {
-              switch (server) {
-                case "autoembed.pro": return `https://autoembed.pro/embed/tv/${id}`;
-                case "cinesrc.st": return `https://cinesrc.st/embed/tv/${id}`;
-                case "embed.filmu.in": return `https://embed.filmu.in/tv/${id}`;
-                case "embed.vidsrc.pk": return `https://embed.vidsrc.pk/tv/${id}`;
-                case "embed.wplay.me": return `https://embed.wplay.me/embed/tv/${id}`;
-                case "fmovies4u.com": return `https://fmovies4u.com/embed/tv/${id}`;
-                case "multiembed.mov": return `https://multiembed.mov/?video_id=${id}&tmdb=1`;
-                case "peachify.top": return `https://peachify.top/embed/tv/${id}`;
-                case "player.videasy.net": return `https://player.videasy.net/tv/${id}`;
-                case "primesrc.me": return `https://primesrc.me/embed/tv?tmdb=${id}`;
-                case "rivestream.ru": return `https://rivestream.ru/embed?type=tv&id=${id}`;
-                case "vidcore.net": return `https://vidcore.net/tv/${id}`;
-                case "vidfast.pro": return `https://vidfast.pro/tv/${id}`;
-                case "www.vidking.net": return `https://www.vidking.net/embed/tv/${id}`;
-                case "vidlink.pro": return `https://vidlink.pro/tv/${id}`;
-                case "vidnest.fun": return `https://vidnest.fun/tv/${id}`;
-                case "vidrock.net": return `https://vidrock.net/tv/${id}`;
-                case "vidsrc-embed.ru": return `https://vidsrc-embed.ru/embed/tv/${id}`;
-                case "vidsync.live": return `https://vidsync.live/embed/tv/${id}`;
-                case "www.viduki.net": return `https://www.viduki.net/1/tv/${id}`;
-                case "vixsrc.to": return `https://vixsrc.to/tv/${id}`;
-                default: return buildFallbackUrl("tv", id, null, null);
-              }
-            }
-          } else {
-            switch (server) {
-              case "autoembed.pro": return `https://autoembed.pro/embed/movie/${id}`;
-              case "cinesrc.st": return `https://cinesrc.st/embed/movie/${id}`;
-              case "embed.filmu.in": return `https://embed.filmu.in/movie/${id}`;
-              case "embed.vidsrc.pk": return `https://embed.vidsrc.pk/movie/${id}`;
-              case "embed.wplay.me": return `https://embed.wplay.me/embed/movie/${id}`;
-              case "fmovies4u.com": return `https://fmovies4u.com/embed/movie/${id}`;
-              case "multiembed.mov": return `https://multiembed.mov/?video_id=${id}&tmdb=1`;
-              case "peachify.top": return `https://peachify.top/embed/movie/${id}`;
-              case "player.videasy.net": return `https://player.videasy.net/movie/${id}`;
-              case "primesrc.me": return `https://primesrc.me/embed/movie?tmdb=${id}`;
-              case "rivestream.ru": return `https://rivestream.ru/embed?type=movie&id=${id}`;
-              case "vidcore.net": return `https://vidcore.net/movie/${id}`;
-              case "vidfast.pro": return `https://vidfast.pro/movie/${id}`;
-              case "www.vidking.net": return `https://www.vidking.net/embed/movie/${id}`;
-              case "vidlink.pro": return `https://vidlink.pro/movie/${id}`;
-              case "vidnest.fun": return `https://vidnest.fun/movie/${id}`;
-              case "vidrock.net": return `https://vidrock.net/movie/${id}`;
-              case "vidphantom.com": return `https://vidphantom.com/movie/${id}`;
-              case "vidsrc-embed.ru": return `https://vidsrc-embed.ru/embed/movie/${id}`;
-              case "vidsync.live": return `https://vidsync.live/embed/movie/${id}`;
-              case "www.viduki.net": return `https://www.viduki.net/1/movie/${id}`;
-              case "vixsrc.to": return `https://vixsrc.to/movie/${id}`;
-              default: return buildFallbackUrl("movie", id, null, null);
-            }
-          }
+          const urlTemplate = isTV
+            ? season !== null && episode !== null
+              ? configuredServer.tvEpisodeUrl
+              : configuredServer.tvUrl
+            : configuredServer.movieUrl;
+          const values = { id, season, episode };
+          return urlTemplate.replace(/\{(id|season|episode)\}/g, (_, key) =>
+            encodeURIComponent(values[key])
+          );
         };
         iframe.src = getVideoUrl();
         serverSelect.addEventListener("change", (e) => {
