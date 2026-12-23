@@ -1325,6 +1325,13 @@
           tvEpisodeUrl: "https://cinesrc.st/embed/tv/{id}?s={season}&e={episode}",
         },
         {
+          id: "player.cinezo.live",
+          hasAds: true,
+          movieUrl: "https://player.cinezo.live/embed/movie/{tmdbId}",
+          tvUrl: "https://player.cinezo.live/embed/tv/{tmdbId}",
+          tvEpisodeUrl: "https://player.cinezo.live/embed/tv/{tmdbId}/{season}/{episode}",
+        },
+        {
           id: "embed.filmu.in",
           hasAds: true,
           movieUrl: "https://embed.filmu.in/movie/{id}",
@@ -1337,6 +1344,13 @@
           movieUrl: "https://multiembed.mov/?video_id={id}&tmdb=1",
           tvUrl: "https://multiembed.mov/?video_id={id}&tmdb=1",
           tvEpisodeUrl: "https://multiembed.mov/?video_id={id}&tmdb=1&s={season}&e={episode}",
+        },
+        {
+          id: "peachify.net",
+          hasAds: true,
+          movieUrl: "https://peachify.net/embed/movie/{tmdb_id}",
+          tvUrl: "https://peachify.net/embed/tv/{tmdb_id}",
+          tvEpisodeUrl: "https://peachify.net/embed/tv/{tmdb_id}/{season}/{episode}",
         },
         {
           id: "primesrc.me",
@@ -1386,6 +1400,13 @@
           movieUrl: "https://www.viduki.net/1/movie/{id}",
           tvUrl: "https://www.viduki.net/1/tv/{id}",
           tvEpisodeUrl: "https://www.viduki.net/1/tv/{id}/{season}/{episode}",
+        },
+        {
+          id: "vixsrc.to",
+          hasAds: true,
+          movieUrl: "https://vixsrc.to/movie/{id}",
+          tvUrl: "https://vixsrc.to/tv/{id}",
+          tvEpisodeUrl: "https://vixsrc.to/tv/{id}/{season}/{episode}",
         },
       ].sort(compareServerNames);
       let preferredServer =
@@ -1966,8 +1987,8 @@
               ? configuredServer.tvEpisodeUrl
               : configuredServer.tvUrl
             : configuredServer.movieUrl;
-          const values = { id, season, episode };
-          return urlTemplate.replace(/\{(id|season|episode)\}/g, (_, key) =>
+          const values = { id, tmdbId: id, tmdb_id: id, season, episode };
+          return urlTemplate.replace(/\{(id|tmdbId|tmdb_id|season|episode)\}/g, (_, key) =>
             encodeURIComponent(values[key])
           );
         };
